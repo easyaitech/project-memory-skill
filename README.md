@@ -20,7 +20,7 @@ Project Memory 帮你把这些会影响下一次决策的理由写进仓库。�
 
 跨模块共用的方向、边界和偏好放在根目录的 `PROJECT-MEMORY.md`，每次开工先读。小项目可以直接在总纲里记关键经验。模块增多或总纲接近 2,000 字时，再把模块特有的约束、取舍和经验放进 `docs/memory/<topic>.md`（每册约 3,000 字），并在总纲注明做什么任务时要读哪一册。
 
-收尾时，AI 按原有范围记录用户已拍板的决定。从一次实现中推断出的长期规则，要等用户确认才写入；符合现有边界的改动可以照常交付。已有较长的记忆文件时，可参照[迁移说明](skills/project-memory/references/migration.md)。
+收尾时，AI 对所有拟议的记忆改动先提交变更提案，**一律经人工确认后再落盘**；符合现有边界的业务改动照常交付，不阻塞节奏。项目记忆也不是一次写完就固定的静态文档——可以周期性依据过去一段时间的会话概述与提交记录做演进校准，及时纠正过时信息与偏好漂移、补充新共识，详见[周期校准指南](skills/project-memory/references/periodic-review.md)。已有较长的记忆文件时，可参照[迁移说明](skills/project-memory/references/migration.md)。
 
 ## 安装
 
@@ -35,6 +35,10 @@ cp -R skills/project-memory/. ~/.codex/skills/project-memory/
 mkdir -p ~/.claude/skills/project-memory
 cp -R skills/project-memory/. ~/.claude/skills/project-memory/
 
+# Antigravity / 通用 ~/.agents/skills
+mkdir -p ~/.agents/skills/project-memory
+cp -R skills/project-memory/. ~/.agents/skills/project-memory/
+
 # 仅使用 Cursor（未装上面两项时）
 mkdir -p ~/.cursor/skills/project-memory
 cp -R skills/project-memory/. ~/.cursor/skills/project-memory/
@@ -46,7 +50,7 @@ cp -R skills/project-memory/. ~/.cursor/skills/project-memory/
 用 $project-memory 为这个项目建档（若已有超长旧记忆则先在会话起草迁移方案，确认后再原子切换）
 ```
 
-想看看已有记忆里有哪些重复、冲突或过时的条目，可以输入「用 `$project-memory` 检查项目记忆」。它会列出依据和整理建议，文件保持原样。
+想定期根据过去一段时间的会话概述纠正过时信息、检测偏好漂移并补充新变化，可以输入「用 `$project-memory` 做一次周期性校准」；想只读检查重复、冲突或过时条目，可以输入「用 `$project-memory` 检查项目记忆」。两者在确认前均只读出提案，文件保持原样。
 
 ## 项目接入（推荐放进项目 `AGENTS.md`）
 

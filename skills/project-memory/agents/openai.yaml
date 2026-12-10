@@ -1,4 +1,4 @@
 interface:
   display_name: "项目记忆"
-  short_description: "维护「总纲 + 分册」项目记忆，区分必经确认的原则与可直接沉淀的经验"
-  default_prompt: "用 $project-memory 检查当前项目记忆，按准入规则记录可复用经验，并单独列出待我确认的原则变更（不阻塞当前合规交付）。"
+  short_description: "维护并周期性演进「总纲 + 分册」项目记忆，所有改动必经人工确认，支持按历史会话概述校准纠偏"
+  default_prompt: "用 $project-memory 检查或基于近期会话概述校准当前项目记忆，输出分级变更提案（不直接修改文件），待我确认后再落盘。"
